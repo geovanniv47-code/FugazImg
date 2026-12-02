@@ -60,6 +60,15 @@ button:active,.folder:active{transform:translateY(5px) scale(.98);box-shadow:ins
 .search button{border-radius:0 40px 40px 0;border:0;border-left:1px solid #fff8;box-shadow:inset 0 2px 3px #fff9}
 @media(max-width:799px){.glass,.folder{border-width:2px;backdrop-filter:none}.folder img{transform:translateY(-6px) scale(1.05)}nav.glass{backdrop-filter:blur(12px)}}
 @media(prefers-reduced-motion:reduce){button,.folder,.folder img{transition:none!important}}
+/* V3.1: preservar posicionamiento original de la navegación y medidas */
+nav.glass{position:fixed;z-index:10}
+.glass,dialog,.search,button,.folder{border-width:1px}
+.folder{border-width:2px}
+nav button{border-width:1px}
+.search button{border-width:0 0 0 1px}
+dialog{position:fixed}
+@media(min-width:800px){nav.glass{top:20px;bottom:20px;left:20px;right:auto;width:210px}}
+@media(max-width:799px){nav.glass{top:auto;bottom:10px;left:10px;right:10px;width:auto}.top .brand{font-size:25px}.top .brand img{width:42px}.stats{gap:8px}.stat{padding:10px}}
 </style></head><body><div class="orb o1"></div><div class="orb o2"></div><div class="ring"></div><div id="app"></div><dialog id="modal"></dialog><div id="toast" role="status"></div><script>const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
 const State={page:'Inicio',folder:null,filter:'Todas',query:'',selected:new Set(),prefs:{name:'Invitado',notifications:true,dark:false},folders:[],events:[],expired:new Set()};
 const now=Date.now();const sample=(n,type)=>Array.from({length:n},(_,i)=>({id:uid(),type,name:`${type==='image'?'Foto':type==='video'?'Video':'Documento'} ${i+1}.${type==='image'?'svg':type==='video'?'mp4':'txt'}`,size:type==='video'?8200000:240000, mock:true,index:i}));
