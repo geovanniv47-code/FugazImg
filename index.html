@@ -324,6 +324,26 @@ nav.glass:after{animation:none}
 @media(min-width:800px){nav .brand{font-size:26px}nav .brand img{width:42px}}
 @media(max-width:799px){.shell{padding:14px 12px 110px}.glass{padding:14px;--bev:5px}.stat{padding:10px;--bev:4px}.folder.glass,body.dark .folder.glass{padding:12px;--bev:6px}.grid.dashboard{grid-template-columns:1fr}.grid{gap:12px}.stats{gap:8px}.top .brand{font-size:25px}.top .brand img{width:42px}nav.glass{padding:7px!important;gap:5px}nav button{padding:4px;font-size:10px}nav button span{font-size:20px}.glass,button,.folder,.search{backdrop-filter:none;-webkit-backdrop-filter:none}.glass:before,.glass:after,.folder:before,.folder:after,.primary:after,.blue:after,nav button.active:after,.tabs .active:after{animation:none}.orb{animation:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* V6.2: contraste y controles independientes */
+body,body.dark{--ink:#fff;--muted:#fff}
+h1,h2,h3,p,small,label,.brand,.brand small,.stat strong,.status,.actions button,.tabs button,.search input,dialog input,dialog select{color:#fff;text-shadow:0 1px 2px #21183e,0 0 5px #21183e88}
+.search input::placeholder,dialog input::placeholder{color:#fff;opacity:1}
+.glass:not(nav){text-shadow:0 1px 2px #21183e}
+nav.glass>button,body.dark nav.glass>button:not(.active){display:block;position:relative;isolation:isolate;overflow:hidden;min-height:44px;color:#fff!important;background:linear-gradient(165deg,#a7a0da,#5b538e 48%,#474271 72%,#6b9cb8)!important;border:1px solid #e6e6ff!important;box-shadow:inset 0 2px 3px #fff,inset 0 -3px 4px #7be5f999,0 4px 0 #43396b88,0 7px 12px #2d254d88;text-shadow:0 1px 2px #15102f;backdrop-filter:none;-webkit-backdrop-filter:none}
+nav.glass>button.active{background:linear-gradient(155deg,#b9a5ff,#7956d9 55%,#3996be)!important}
+nav.glass>button::before{display:block!important;inset:3px;background:linear-gradient(180deg,#ffffff66,transparent 45%);box-shadow:none;border:0;z-index:-1;animation:none}
+nav.glass>button::after{display:none!important}
+nav.glass>button>span{color:#fff;text-shadow:0 1px 2px #15102f}
+nav.glass>button:active{transform:translateY(3px);box-shadow:inset 0 3px 8px #21183e99,0 1px 2px #21183e}
+.folder.glass,.folder.glass:hover,.folder.glass:active,.folder.glass.is-pressed,body.dark .folder.glass:active{transform:none!important;box-shadow:var(--slab),0 0 22px -4px rgba(var(--glc),.35);animation:none}
+.folder.glass img{transition:transform .16s ease,filter .16s ease}
+.folder.glass:active img,.folder.glass.is-pressed img{transform:translateY(7px) scale(.91);filter:drop-shadow(0 2px 2px #21183e88)}
+.clock,.folder .clock,.live{color:#d5fff4;text-shadow:0 1px 3px #173d39}
+.clock.warn,.folder .clock.warn{color:#fff0b0}.clock.danger,.folder .clock.danger{color:#ffd0dc}
+.donut b{color:#fff}#toast{color:#50342c;text-shadow:none}
+@media(max-width:799px){nav.glass>button{padding:5px 2px;flex:1;min-width:0;font-size:10px}}
+@media(prefers-reduced-motion:reduce){.folder.glass:active img,.folder.glass.is-pressed img,nav.glass>button:active{transform:none!important}}
 </style></head><body><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="orb o4"></div><div class="ring"></div><div id="app"></div><dialog id="modal"></dialog><div id="toast" role="status"></div><script>const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
 const State={page:'Inicio',folder:null,filter:'Todas',query:'',selected:new Set(),prefs:{name:'Invitado',notifications:true,dark:false},folders:[],events:[],expired:new Set()};
 const now=Date.now();const sample=(n,type)=>Array.from({length:n},(_,i)=>({id:uid(),type,name:`${type==='image'?'Foto':type==='video'?'Video':'Documento'} ${i+1}.${type==='image'?'svg':type==='video'?'mp4':'txt'}`,size:type==='video'?8200000:240000, mock:true,index:i}));
