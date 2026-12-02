@@ -137,6 +137,49 @@ dialog input:not([type=checkbox]){background:rgba(255,255,255,.14);border:1px so
 .donut b{background:rgba(52,38,108,.85);color:#fff;border:1px solid rgba(255,255,255,.4)}
 @media(max-width:799px){.folder img{transform:translateY(-8px) scale(1.06)}.o1{width:120px;height:120px}}
 @media(prefers-reduced-motion:reduce){.orb{animation:none!important}}
+
+/* V6 — cristal claro y grueso, todo animado (borde giratorio, brillo que barre, resplandor pulsante) */
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+@property --gl{syntax:'<number>';inherits:false;initial-value:.35}
+@keyframes spin4{to{--ang:360deg}}
+@keyframes glow4{from{--gl:.25}to{--gl:.8}}
+@keyframes shine4{0%{background-position:0 0,0 0,0 0,135% 0}55%,100%{background-position:0 0,0 0,0 0,-35% 0}}
+:root{--radius:30px;--b4:4px;--glc:170,190,255;--stops:#fff 0%,#a5d8ff 12%,rgba(255,255,255,.35) 25%,#ffb3ea 40%,#fff 50%,#8ff7ff 65%,rgba(255,255,255,.35) 78%,#fff 100%;--st-or:#fff 0%,#ffd9b0 12%,#ff7a1a 28%,#ffb26b 45%,#fff 55%,#ffcf8f 70%,#ff6a00 85%,#fff 100%;--st-gr:#fff 0%,#b8ffd9 12%,#12c26f 28%,#7dffc0 45%,#fff 55%,#a6ffd0 70%,#0aa85c 85%,#fff 100%;--st-vi:#fff 0%,#dcd0ff 12%,#7a63f0 28%,#9be9ff 45%,#fff 55%,#cbbcff 70%,#5a8bff 85%,#fff 100%;--fill:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.03) 40%,rgba(255,255,255,.02) 60%,rgba(255,255,255,.14));--slab:inset 0 0 0 1px rgba(255,255,255,.55),0 9px 0 -2px rgba(255,255,255,.34),0 11px 0 -3px rgba(120,95,200,.55),0 20px 24px -6px rgba(25,10,70,.6),12px 24px 34px -12px rgba(255,150,225,.5),-10px 22px 32px -14px rgba(120,230,255,.45);--slab-b:inset 0 0 0 1px rgba(255,255,255,.5),0 5px 0 -1px rgba(255,255,255,.4),0 7px 0 -1px rgba(110,90,200,.55),0 13px 16px -4px rgba(25,10,70,.55)}
+
+/* losa: más clara, más gruesa, con resplandor que pulsa */
+.glass,dialog,.search,button,.folder,.folder.glass,body.dark .glass,body.dark dialog,body.dark .search,body.dark button:not(.primary):not(.blue):not(.active),body.dark .folder.glass{-webkit-backdrop-filter:blur(var(--b4)) saturate(1.6) brightness(1.15);backdrop-filter:blur(var(--b4)) saturate(1.6) brightness(1.15);box-shadow:var(--slab),0 0 30px -4px rgba(var(--glc),var(--gl));animation:glow4 4s ease-in-out infinite alternate}
+button,body.dark button:not(.primary):not(.blue):not(.active){animation:none;box-shadow:var(--slab-b)}
+.glass{--bev:11px;--rr:30px;padding:24px 22px}
+nav.glass{--bev:7px;-webkit-backdrop-filter:blur(var(--b4)) saturate(1.6) brightness(1.15);backdrop-filter:blur(var(--b4)) saturate(1.6) brightness(1.15)}
+.stat{--bev:8px;padding:20px 16px}
+.file{padding:16px}
+.folder,.folder.glass,body.dark .folder.glass{--bev:12px;--rr:30px;border-radius:30px;padding:26px 24px}
+@media(max-width:420px){.glass{padding:24px 22px}.stat{padding:18px 15px}.folder,.folder.glass,body.dark .folder.glass{padding:22px 20px}}
+
+/* cara del cristal: brillos fuertes + borde interior oscuro + franja de luz que pasa */
+.glass:before,.search:before,button:before,.folder:before{background:radial-gradient(70% 45% at 14% 6%,rgba(255,255,255,.65),transparent 62%),radial-gradient(40% 30% at 92% 96%,rgba(160,240,255,.4),transparent 70%),linear-gradient(125deg,transparent 38%,rgba(255,255,255,.2) 46%,rgba(255,255,255,.04) 54%,transparent 60%),linear-gradient(115deg,transparent 35%,rgba(255,255,255,.45) 47%,transparent 59%);background-repeat:no-repeat;background-size:auto,auto,auto,260% 100%;background-position:0 0,0 0,0 0,135% 0;box-shadow:inset 3px 4px 7px rgba(255,255,255,.75),inset -3px -4px 8px rgba(80,60,170,.35),0 0 0 1.5px rgba(70,45,150,.35),0 0 0 3px rgba(255,255,255,.35)}
+.glass:before,.folder:before{animation:shine4 6s ease-in-out infinite}
+.glass:nth-child(even):before{animation-delay:-3s}
+.folder:nth-child(2):before{animation-delay:-2s}
+.folder:nth-child(3):before{animation-delay:-4s}
+
+/* orilla: gradiente cónico que gira, con destellos de colores */
+.glass:after,.search:after,button:after,.folder:after{background:conic-gradient(from var(--ang),var(--stops));opacity:1}
+.glass:after,.search:after,.folder:after,.primary:after,.blue:after,nav button.active:after,.tabs .active:after{animation:spin4 7s linear infinite}
+
+/* cristal teñido */
+.folder:nth-child(3n+2){--tint:rgba(255,120,30,.55);--stops:var(--st-or);--glc:255,130,40}
+.folder:nth-child(3n){--tint:rgba(30,200,120,.5);--stops:var(--st-gr);--glc:40,210,130}
+.grid.stats .stat:nth-child(2){--tint:rgba(30,200,120,.42);--stops:var(--st-gr);--glc:40,210,130}
+.grid.stats .stat:nth-child(3){--tint:rgba(255,120,30,.5);--stops:var(--st-or);--glc:255,130,40}
+.primary,body.dark .primary{--tint:rgba(255,115,40,.78);--stops:var(--st-or);--glc:255,130,40;animation:glow4 3s ease-in-out infinite alternate;box-shadow:var(--slab-b),0 12px 22px -4px rgba(255,100,40,.55),0 0 22px rgba(var(--glc),var(--gl))}
+.blue,nav button.active,.tabs .active{--tint:rgba(110,90,255,.72);--stops:var(--st-vi);--glc:120,100,255;animation:glow4 3s ease-in-out infinite alternate;box-shadow:var(--slab-b),0 12px 22px -4px rgba(110,90,255,.55),0 0 22px rgba(var(--glc),var(--gl))}
+
+/* pulsar la carpeta: la tarjeta NO se mueve, solo se hunde el dibujo de la carpeta */
+.folder:hover,.folder:active,body.dark .folder.glass:active{transform:none}
+.folder:active,body.dark .folder.glass:active{box-shadow:var(--slab),0 0 36px -2px rgba(var(--glc),.9)}
+.folder img{transition:transform .16s ease,filter .16s ease}
+.folder:active img{transform:translateY(5px) scale(.9);filter:drop-shadow(0 2px 2px rgba(30,15,80,.55)) drop-shadow(0 0 12px rgba(255,255,255,.5))}
 </style></head><body><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="orb o4"></div><div class="ring"></div><div id="app"></div><dialog id="modal"></dialog><div id="toast" role="status"></div><script>const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
 const State={page:'Inicio',folder:null,filter:'Todas',query:'',selected:new Set(),prefs:{name:'Invitado',notifications:true,dark:false},folders:[],events:[],expired:new Set()};
 const now=Date.now();const sample=(n,type)=>Array.from({length:n},(_,i)=>({id:uid(),type,name:`${type==='image'?'Foto':type==='video'?'Video':'Documento'} ${i+1}.${type==='image'?'svg':type==='video'?'mp4':'txt'}`,size:type==='video'?8200000:240000, mock:true,index:i}));
