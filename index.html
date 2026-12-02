@@ -38,6 +38,28 @@ body.dark .glass,body.dark dialog,body.dark .search,body.dark button{background:
 body.dark .primary{background:linear-gradient(#ff9166,#c94332)}
 @media(max-width:799px){.brand{font-size:29px}.grid.folders{gap:16px}nav button{font-size:11px}.top .brand{min-width:0}.folder{padding:12px}}
 @media(prefers-reduced-motion:reduce){button,.folder,.folder img{transition:none!important}}
+
+/* V3 — vidrio óptico, bisel profundo y refracción */
+:root{--ink:#22213d;--muted:#3f395c;--glass:#a9a1cf45;--blur:16px;--crystal-edge:linear-gradient(135deg,#fff 0%,#fbd2d9 12%,#655481 25%,#b9b9e7 39%,#fff 48%,#64cce6 59%,#7463a8 72%,#ffd5a2 86%,#f8e3ff 100%)}
+body{background:radial-gradient(ellipse at 0% 0%,#e5bacd 0%,transparent 44%),radial-gradient(ellipse at 90% 12%,#8279b7 0%,transparent 58%),radial-gradient(ellipse at 100% 90%,#eab6b1 0%,transparent 48%),linear-gradient(145deg,#a5a1cc,#8578ad 55%,#b8a0c5);background-attachment:fixed}
+.glass,dialog,.search,button,.folder{border:3px solid transparent;background:linear-gradient(155deg,#b6a8d5 0%,#c5b8de 6%,#b1a5d3 15%,#a79bc8 40%,#b9add7 72%,#d6c0df 96%) padding-box,var(--crystal-edge) border-box;box-shadow:inset 0 2px 2px #fff, inset 0 6px 8px #65527d85,inset 4px 0 6px #fceaff9c,inset -4px 0 7px #53457570,inset 0 -5px 8px #ebddffb5,0 4px 0 #65547f85,0 10px 16px #4d3b7260,0 0 7px #e9d5ff60;position:relative;isolation:isolate}
+.glass:after,dialog:after,.search:after,button:after,.folder:after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 8% 3%,#fff9,transparent 24%),radial-gradient(ellipse at 90% 98%,#75edff90,transparent 30%),radial-gradient(ellipse at 10% 98%,#ffb4e58c,transparent 27%),radial-gradient(ellipse at 88% 0%,#ffdeb775,transparent 23%);box-shadow:inset 0 0 0 1px #fff8}
+button:before,.folder:before{inset:3px;border:1px solid #ffffff80;background:linear-gradient(170deg,#fff8,transparent 25%,transparent 80%,#ffffff38)}
+button{border-radius:24px;box-shadow:inset 0 2px 2px white,inset 0 5px 6px #66548288,inset 0 -4px 5px #fff9,0 4px 0 #77658d99,0 8px 12px #49376566}
+.primary{color:white;background:linear-gradient(#ffd1a8,#ff895e 22%,#d94a31 65%,#ffad4a) padding-box,var(--crystal-edge) border-box;box-shadow:inset 0 2px 3px white,inset 0 -4px 6px #ffdc81,0 4px 0 #a65a50,0 8px 14px #9d504c77}
+.blue,nav button.active,.tabs .active{color:white;background:linear-gradient(155deg,#d5b5ff,#9c7df7 22%,#6b44bb 55%,#54bce5 92%) padding-box,var(--crystal-edge) border-box;box-shadow:inset 0 2px 4px white,inset 0 -4px 6px #adf5ff,0 4px 0 #5d4c9b99,0 8px 14px #54429f80}
+nav button{border:3px solid transparent}
+nav.glass{background:linear-gradient(145deg,#c8b8dc,#a99bca 45%,#bba7d2) padding-box,var(--crystal-edge) border-box}
+.folder{border-radius:27px;border-width:4px;background:linear-gradient(155deg,#b0a1ca,#9585b4 15%,#b4a5d4 54%,#b5bddb 90%) padding-box,var(--crystal-edge) border-box;box-shadow:inset 0 3px 2px white,inset 0 8px 10px #51416e99,inset 5px 0 7px #f4e3ff88,inset -5px 0 8px #60518088,inset 0 -6px 10px #f9e6ffb0,0 6px 0 #65548199,0 14px 19px #48366266}
+.folder img{transform:translateY(-10px) scale(1.08);filter:drop-shadow(0 2px 1px #fff) drop-shadow(0 5px 2px #5d518988) drop-shadow(0 14px 8px #40305f99);margin-bottom:8px}
+.folder h3{color:#211b38}.folder p{color:#332e4c}.folder .clock{color:#124d45}.folder .clock.warn{color:#753900}.folder .clock.danger{color:#8c1634}
+button:active,.folder:active{transform:translateY(5px) scale(.98);box-shadow:inset 0 5px 10px #49366099,inset 0 -2px 4px #fff8,0 1px 2px #49366066}
+.folder:active img{transform:translateY(3px) scale(.99);filter:drop-shadow(0 2px 2px #49366088)}
+.tile,.bars div{border:1px solid #e9f8ffcc;box-shadow:inset 0 2px 4px #fff9,inset -2px -2px 4px #6553b077,0 4px 7px #55447c55}
+.donut{box-shadow:inset 0 2px 4px #fff,0 5px 8px #53417655;border:2px solid #e9ddff}
+.search button{border-radius:0 40px 40px 0;border:0;border-left:1px solid #fff8;box-shadow:inset 0 2px 3px #fff9}
+@media(max-width:799px){.glass,.folder{border-width:2px;backdrop-filter:none}.folder img{transform:translateY(-6px) scale(1.05)}nav.glass{backdrop-filter:blur(12px)}}
+@media(prefers-reduced-motion:reduce){button,.folder,.folder img{transition:none!important}}
 </style></head><body><div class="orb o1"></div><div class="orb o2"></div><div class="ring"></div><div id="app"></div><dialog id="modal"></dialog><div id="toast" role="status"></div><script>const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
 const State={page:'Inicio',folder:null,filter:'Todas',query:'',selected:new Set(),prefs:{name:'Invitado',notifications:true,dark:false},folders:[],events:[],expired:new Set()};
 const now=Date.now();const sample=(n,type)=>Array.from({length:n},(_,i)=>({id:uid(),type,name:`${type==='image'?'Foto':type==='video'?'Video':'Documento'} ${i+1}.${type==='image'?'svg':type==='video'?'mp4':'txt'}`,size:type==='video'?8200000:240000, mock:true,index:i}));
