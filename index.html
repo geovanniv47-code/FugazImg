@@ -388,6 +388,51 @@ dialog::backdrop{backdrop-filter:blur(2px)}
 @media(max-width:799px){.glass,.folder.glass,.search,nav.glass{backdrop-filter:none;-webkit-backdrop-filter:none}.folder.glass::after{animation:spin4 16s linear infinite}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}button:active,.folder.glass:active img{transform:none!important}}
 
+
+/* V11.3.2 — V10 cristal óptico denso, con reflejos animados y volumen táctil. */
+:root{
+ --optical-face:linear-gradient(155deg,#c6b7e5ed 0%,#9d8fc8f0 12%,#71649ce8 47%,#514678ed 75%,#9baed5e8 100%);
+ --optical-depth:inset 0 2px 3px #fff, inset 3px 0 4px #e7dfff99,inset -3px -5px 6px #29204499,0 5px 0 -1px #514367,0 10px 18px -3px #22183c99,0 0 12px #c5b8ff40;
+ --optical-button:inset 0 2px 3px #fff,inset 0 -3px 4px #9ce6ff9c,0 4px 0 #34294f,0 8px 12px #21163388;
+ --fugaz-button:linear-gradient(175deg,#e0d8f8 0%,#a99bd9 14%,#7160a5 47%,#4f417c 76%,#81aec9 100%);
+ --fugaz-active:linear-gradient(175deg,#e6deff,#a891f6 20%,#6345c5 66%,#6dc8eb);
+}
+body.dark{--optical-face:linear-gradient(155deg,#9d8abfe8,#625480f5 25%,#42365df5 70%,#607b9ce8);--fugaz-button:linear-gradient(175deg,#b5a6d9,#706097 25%,#45385f 74%,#6389a9)}
+.glass,body.dark .glass,.folder.glass,body.dark .folder.glass,nav.glass,.search,body.dark .search{background:linear-gradient(var(--tint,transparent),var(--tint,transparent)),var(--optical-face);border-color:#e8ddffb0;box-shadow:var(--optical-depth)}
+.glass::before,.glass:not(.folder)::before,.folder.glass::before,.search::before{
+ inset:4px;
+ background:linear-gradient(175deg,#ffffff98 0%,#ffffff40 7%,transparent 23%),linear-gradient(125deg,transparent 26%,#ffffff30 28%,#ffffff0a 42%,transparent 44%),linear-gradient(115deg,transparent 35%,#ffffff65 48%,transparent 61%);
+ background-repeat:no-repeat;background-size:100% 100%,100% 100%,250% 100%;background-position:0 0,0 0,120% 0;
+ box-shadow:inset 0 2px 2px #ffffffc9,inset 2px 0 3px #ffffff55,inset -2px -3px 4px #251b435c;
+ animation:fugazCrystalSweep 7s ease-in-out infinite;
+}
+@keyframes fugazCrystalSweep{0%,100%{background-position:0 0,0 0,120% 0}55%{background-position:0 0,0 0,-30% 0}70%{background-position:0 0,0 0,-30% 0}}
+.glass::after,.folder.glass::after,.search::after{
+ padding:4px;opacity:1;background:conic-gradient(from var(--ang),#fff 0%,#a6ddff 15%,#c4a7f9 28%,#ffd3ed 44%,#fff 54%,#93f7ff 70%,#a393e8 88%,#fff 100%);
+ animation:spin4 12s linear infinite;
+}
+.folder.glass::after{padding:5px;animation-duration:8s}
+.grid.stats .stat:nth-child(2)::after{background:conic-gradient(from var(--ang),var(--st-gr))}
+.grid.stats .stat:nth-child(3)::after{background:conic-gradient(from var(--ang),var(--st-or))}
+.folder:nth-child(3n+2)::after{background:conic-gradient(from var(--ang),var(--st-or))}
+.folder:nth-child(3n)::after{background:conic-gradient(from var(--ang),var(--st-gr))}
+.glass:nth-child(even)::before{animation-delay:-3.5s}
+nav.glass::before{animation-duration:14s}nav.glass::after{animation:spin4 18s linear infinite}
+button,body.dark button:not(.primary):not(.blue):not(.active){background:var(--fugaz-button);box-shadow:var(--optical-button);border-color:#ede6ffb0}
+nav.glass>button:not(.active),body.dark nav.glass>button:not(.active){background:var(--fugaz-button)!important;box-shadow:var(--optical-button)}
+.blue,nav.glass>button.active,body.dark nav.glass>button.active,.tabs .active{background:var(--fugaz-active)!important;box-shadow:var(--optical-button)}
+.primary,body.dark .primary{background:linear-gradient(175deg,#ffebd5,#eea573 22%,#b85c53 72%,#f4bc82);box-shadow:var(--optical-button)}
+button::before,nav.glass>button::before{background:linear-gradient(175deg,#ffffffa0, #ffffff35 22%,transparent 45%),linear-gradient(115deg,transparent 34%,#ffffff60 49%,transparent 64%);background-size:100% 100%,260% 100%;background-position:0 0,120% 0;animation:fugazButtonSweep 8s ease-in-out infinite}
+@keyframes fugazButtonSweep{0%,100%{background-position:0 0,120% 0}50%,65%{background-position:0 0,-40% 0}}
+button:active,nav.glass>button:active,body.dark nav.glass>button:active{transform:translateY(3px) scale(.98);box-shadow:inset 0 4px 8px #211735b0,0 1px 2px #211735}
+.search button,body.dark .search button:not(.primary):not(.blue):not(.active){background:#ffffff22;box-shadow:none}
+.folder.glass img{animation:fugazFolderFloat 4.5s ease-in-out infinite;filter:drop-shadow(0 8px 6px #23183e99) drop-shadow(0 0 7px #d2faff88)}
+@keyframes fugazFolderFloat{0%,100%{transform:translateY(-3px) scale(1.03)}50%{transform:translateY(-7px) scale(1.03)}}
+.folder.glass:active img,.folder.glass.is-pressed img{animation:none;transform:translateY(5px) scale(.93)}
+.folder.glass,.folder.glass:hover,.folder.glass:active,body.dark .folder.glass:active{transform:none!important}
+@media(max-width:799px){.glass,.folder.glass,.search,nav.glass{backdrop-filter:none;-webkit-backdrop-filter:none}.glass::before,.glass:not(.folder)::before{animation-duration:9s}.glass::after,.folder.glass::after{animation-duration:14s}.folder.glass img{animation-duration:5s}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}button:active,.folder.glass:active img{transform:none!important}}
+
 </style><style id="authGate">#app{visibility:hidden}</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script><script>
 (()=>{const publicView=true&&new URLSearchParams(location.search).has('share');const login=new URL('login.html',location.href);const root=new URL('index.html',location.href);const reveal=()=>document.getElementById('authGate')?.remove();if(publicView){reveal();return}const run=async()=>{const c=window.supabase.createClient('https://lkachsgimvoepthfkcfq.supabase.co','sb_publishable_5xlTMuqG3JT8JGkdDumGfw_gdHa6nq7');const {data,error}=await c.auth.getUser();if(error||!data.user){location.replace(login);return}if(false&&data.user.app_metadata?.fugaz_role!=='superadmin'){location.replace(root);return}reveal();window.fugazLogout=async function(button){button.disabled=true;const {error}=await c.auth.signOut();if(error){button.disabled=false;alert('No se pudo cerrar sesión. Intenta otra vez.');return}location.replace(login)}};document.addEventListener('DOMContentLoaded',()=>run().catch(()=>{location.replace(login)}),{once:true})})();
 </script></head><body><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="orb o4"></div><div class="ring"></div><div id="app"></div><dialog id="modal"></dialog><div id="toast" role="status"></div><script>const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
