@@ -41,127 +41,114 @@ nav.glass .logout{position:relative!important;inset:auto!important;margin-top:12
 
 .add-file-actions .blue{flex-basis:100%;max-width:290px;margin-inline:auto}
 
-:root{--lav:linear-gradient(135deg,#b58ea9 0%,#8277b6 30%,#514b82 67%,#b48b9c 100%);--optical-face:linear-gradient(155deg,#ffffff29 0%,#ffffff0c 34%,#29214d22 66%,#c5eaff25 100%);--optical-depth:inset 0 1px 1px #fff,inset 2px 0 2px #fff8,inset -2px -3px 3px #241b5755,0 5px 0 -2px #b5a7e58a,0 10px 17px -4px #21173780;--optical-button:inset 0 1px 2px #fff,inset 0 -3px 4px #a4dfff80,0 4px 0 #30264b66,0 8px 12px #231a4855}
+/* Tema del usuario: cristal líquido 3D.
+   Variables de color, superficie, relieve y presión en un único bloque. */
+:root {
+  --lav: linear-gradient(135deg,#b58ea9 0%,#8277b6 30%,#514b82 67%,#b48b9c 100%);
+  --lq-face: linear-gradient(165deg,#ffffff3d 0%,#ffffff12 22%,#ffffff05 55%,#ffffff1f 100%);
+  --lq-depth: inset 0 0 0 1px #ffffff80,inset 0 10px 14px -8px #fff,inset 0 -12px 16px -9px #ffffffe6,inset 9px 0 14px -10px #aeeaff,inset -9px 0 14px -10px #ffc4ee,inset 0 0 18px #ffffff2e,0 2px 2px #ffffff55,0 12px 16px -6px #2a1b5c8c,6px 20px 24px -14px #ffc27acc,-6px 20px 24px -14px #7de8ffcc;
+  --lq-press: inset 0 0 0 1px #ffffff80,inset 0 8px 12px -4px #2a1b5c99,inset 0 -8px 12px -8px #fff,0 3px 6px -3px #2a1b5c99;
+  --lq-rim: conic-gradient(from var(--ang),#fff,#ffffff40 12%,#8fe9ff 22%,#ffffff30 34%,#fff 48%,#ffffff40 60%,#ffc0ec 70%,#ffe3a8 78%,#ffffff30 88%,#fff);
+}
+body,body.dark {background:var(--lav);background-attachment:fixed}
+body.dark {--lav:linear-gradient(135deg,#554365,#39345e 55%,#24213f 80%,#59405b)}
+.orb,.ring {display:none!important}
 
-body,body.dark{background:var(--lav);background-attachment:fixed}
+/* Superficies de vidrio. El selector incluye los estados del tema oscuro. */
+html body .glass,html body .search,html body .folder.glass,html body .shell button,html body dialog button,html body .public button {
+  background:linear-gradient(var(--tint,transparent),var(--tint,transparent)),var(--lq-face)!important;
+  border:0!important;
+  box-shadow:var(--lq-depth);
+  -webkit-backdrop-filter:blur(3px) saturate(1.7) brightness(1.08);
+  backdrop-filter:blur(3px) saturate(1.7) brightness(1.08);
+}
+html body .glass,html body .search,html body .folder.glass {animation:none;--bev:5px}
+html body .shell button,html body dialog button,html body .public button {transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;animation:none}
 
-body.dark{--lav:linear-gradient(135deg,#554365,#39345e 55%,#24213f 80%,#59405b)}
-
-.orb,.ring{display:none!important}
-
-.glass,body.dark .glass,.folder.glass,body.dark .folder.glass,nav.glass,.search,body.dark .search{background:linear-gradient(var(--tint,transparent),var(--tint,transparent)),var(--optical-face);box-shadow:var(--optical-depth);backdrop-filter:blur(1.5px) saturate(1.12);-webkit-backdrop-filter:blur(1.5px) saturate(1.12);animation:none;--bev:5px}
-
-.glass::before,.folder::before,.search::before{inset:4px;background:linear-gradient(170deg,#ffffff55 0%,#ffffff13 8%,transparent 12%),linear-gradient(125deg,transparent 29%,#ffffff23 30%,#ffffff09 41%,transparent 42%);box-shadow:inset 0 1px 1px #fff9,inset 1px 0 1px #fff6,inset -1px -2px 2px #20194255;animation:none}
-
-.glass::after,.folder::after,.search::after{background:conic-gradient(from var(--ang),var(--stops));opacity:.9;padding:4px;animation:none}
-
-.folder.glass::after{padding:5px;animation:spin4 12s linear infinite}
-
-.folder:nth-child(3n+2){--tint:#f392462b}
-
-.folder:nth-child(3n){--tint:#39d8ab29}
-
-.grid.stats .stat:nth-child(2){--tint:#39d8ab29}
-
-.grid.stats .stat:nth-child(3){--tint:#f392462b}
-
-button,body.dark button:not(.primary):not(.blue):not(.active),nav.glass>button,body.dark nav.glass>button:not(.active){background:linear-gradient(175deg,#ffffff75 0%,#ffffff22 12%,#5a497b66 42%,#34285299 72%,#85dbe955 100%);box-shadow:var(--optical-button);border:1px solid #ffffffb0;backdrop-filter:none;-webkit-backdrop-filter:none;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;animation:none}
-
-button::before,nav.glass>button::before{inset:3px;background:linear-gradient(175deg,#ffffff90 0%,#ffffff24 18%,transparent 37%);box-shadow:none;border:0;animation:none}
-
-button::after,nav.glass>button::after{padding:2px;opacity:.8;animation:none}
-
-.primary,body.dark .primary{background:linear-gradient(175deg,#ffecd0b8,#f6a05ec7 22%,#be4c4799 72%,#ffcf7799);box-shadow:var(--optical-button)}
-
-.blue,nav.glass>button.active,.tabs .active{background:linear-gradient(175deg,#dddeffbd,#8f7cf4ad 24%,#4c3aa7aa 70%,#70d4ed99);box-shadow:var(--optical-button)}
-
-.search button,body.dark .search button:not(.primary):not(.blue):not(.active){background:#ffffff15;box-shadow:none;border:0;border-left:1px solid #fff7}
-
-button:active,nav.glass>button:active{transform:translateY(3px) scale(.98);box-shadow:inset 0 3px 6px #22163c99,0 1px 2px #22163c66}
-
-.folder.glass,.folder.glass:hover,.folder.glass:active,body.dark .folder.glass:active{transform:none!important;box-shadow:var(--optical-depth);animation:none}
-
-.folder.glass img{transition:transform .2s cubic-bezier(.2,.7,.2,1),filter .2s;filter:drop-shadow(0 8px 5px #24174688) drop-shadow(0 1px 1px #fff9)}
-
-.folder.glass:active img{transform:translateY(6px) scale(.92);filter:drop-shadow(0 2px 2px #24174688)}
-
-@keyframes opticalOpen{from{opacity:.35;transform:translateY(7px) scale(.985)}to{opacity:1;transform:none}}
-
-dialog[open]{animation:opticalOpen .22s ease-out;background:linear-gradient(150deg,#75668fef,#42365dea);box-shadow:var(--optical-depth);backdrop-filter:blur(3px)}
-
-dialog::backdrop{backdrop-filter:blur(2px)}
-
-@media(hover:hover){button:hover{filter:brightness(1.12)}.folder:hover img{filter:drop-shadow(0 8px 5px #24174688) drop-shadow(0 0 5px #c6f9ff99)}}
-
-@media(max-width:799px){.glass,.folder.glass,.search,nav.glass{backdrop-filter:none;-webkit-backdrop-filter:none}.folder.glass::after{animation:spin4 16s linear infinite}}
-
-:root{
- --optical-face:linear-gradient(155deg,#c6b7e5ed 0%,#9d8fc8f0 12%,#71649ce8 47%,#514678ed 75%,#9baed5e8 100%);
- --optical-depth:inset 0 2px 3px #fff, inset 3px 0 4px #e7dfff99,inset -3px -5px 6px #29204499,0 5px 0 -1px #514367,0 10px 18px -3px #22183c99,0 0 12px #c5b8ff40;
- --optical-button:inset 0 2px 3px #fff,inset 0 -3px 4px #9ce6ff9c,0 4px 0 #34294f,0 8px 12px #21163388;
- --fugaz-button:linear-gradient(175deg,#e0d8f8 0%,#a99bd9 14%,#7160a5 47%,#4f417c 76%,#81aec9 100%);
- --fugaz-active:linear-gradient(175deg,#e6deff,#a891f6 20%,#6345c5 66%,#6dc8eb);
+/* Reflejo que atraviesa el cristal. */
+html body .glass::before,html body .folder.glass::before,html body .search::before,html body .shell button::before,html body dialog button::before,html body .public button::before {
+  content:''!important;display:block!important;position:absolute;inset:4px!important;z-index:-1;pointer-events:none;border:0;border-radius:inherit;
+  background:radial-gradient(closest-side,#ffffffa6,#ffffff40 60%,transparent) 50% 0/96% 34% no-repeat,
+    linear-gradient(115deg,transparent 38%,#ffffff12 43%,#ffffff6e 49%,#bff3ff33 54%,transparent 62%) 120% 0/260% 100% no-repeat;
+  box-shadow:inset 0 0 6px #ffffff40;
+  animation:lqFlow 7s ease-in-out infinite!important;
+}
+html body .shell button::before,html body dialog button::before,html body .public button::before {inset:3px!important;background-size:96% 62%,260% 100%}
+@keyframes lqFlow {
+  0%,100% {background-position:50% 0,120% 0}
+  55%,70% {background-position:50% 0,-30% 0}
 }
 
-body.dark{--optical-face:linear-gradient(155deg,#9d8abfe8,#625480f5 25%,#42365df5 70%,#607b9ce8);--fugaz-button:linear-gradient(175deg,#b5a6d9,#706097 25%,#45385f 74%,#6389a9)}
+/* Bisel prismático giratorio. */
+html body .glass::after,html body .folder.glass::after,html body .search::after,html body .shell button::after,html body dialog button::after,html body .public button::after {
+  content:''!important;display:block!important;position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
+  padding:3.5px;opacity:1;background:var(--lq-rim)!important;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;
+  animation:spin4 10s linear infinite!important;
+}
+html body .shell button::after,html body dialog button::after,html body .public button::after {padding:2px;animation-duration:14s!important}
+html body nav.glass::after {animation-duration:20s!important}
 
-.glass,body.dark .glass,.folder.glass,body.dark .folder.glass,nav.glass,.search,body.dark .search{background:linear-gradient(var(--tint,transparent),var(--tint,transparent)),var(--optical-face);border-color:#e8ddffb0;box-shadow:var(--optical-depth)}
+/* Colores de tarjetas, carpetas y acciones principales. */
+html body .grid.stats .stat:nth-child(2),html body .folder.glass:nth-child(3n) {--tint:#27d69a3d}
+html body .grid.stats .stat:nth-child(3),html body .folder.glass:nth-child(3n+2) {--tint:#ff8a3d42}
+html body .shell button.blue,html body .shell nav.glass>button.active,html body .shell .tabs button.active,html body dialog button.blue {
+  background:linear-gradient(180deg,#b9a8ffd9,#6d4fe0cc 52%,#42c4efd9)!important;box-shadow:var(--lq-depth)
+}
+html body .shell button.primary,html body dialog button.primary,html body .public button.primary {
+  background:linear-gradient(180deg,#ffb27ae6,#e8502fd9 52%,#ffb13de6)!important;box-shadow:var(--lq-depth)
+}
+html body .shell nav.glass>button:not(.active),html body.dark .shell nav.glass>button:not(.active) {
+  background:linear-gradient(180deg,#ffffff26,#3a287026 45%,#3a287059 70%,#a8ecff40)!important;
+  box-shadow:var(--lq-depth);border:0!important
+}
+html body .search button {
+  border-radius:0 40px 40px 0;box-shadow:inset 1px 0 0 #ffffffb3,inset 0 -8px 10px -7px #fff
+}
+html body .search button::before,html body .search button::after {display:none!important}
 
-.glass::before,.glass:not(.folder)::before,.folder.glass::before,.search::before{
- inset:4px;
- background:linear-gradient(175deg,#ffffff98 0%,#ffffff40 7%,transparent 23%),linear-gradient(125deg,transparent 26%,#ffffff30 28%,#ffffff0a 42%,transparent 44%),linear-gradient(115deg,transparent 35%,#ffffff65 48%,transparent 61%);
- background-repeat:no-repeat;background-size:100% 100%,100% 100%,250% 100%;background-position:0 0,0 0,120% 0;
- box-shadow:inset 0 2px 2px #ffffffc9,inset 2px 0 3px #ffffff55,inset -2px -3px 4px #251b435c;
- animation:fugazCrystalSweep 7s ease-in-out infinite;
+/* Respuesta táctil y levitación de la carpeta. */
+html body .shell button:active,html body dialog button:active,html body .public button:active {
+  transform:translateY(3px) scale(.98);box-shadow:var(--lq-press)
+}
+html body .shell nav.glass>button:active {box-shadow:var(--lq-press)}
+.folder.glass,.folder.glass:hover,.folder.glass:active,body.dark .folder.glass:active {transform:none!important}
+html body .folder.glass:active {box-shadow:var(--lq-depth)}
+.folder.glass img {
+  transition:transform .2s cubic-bezier(.2,.7,.2,1),filter .2s;
+  animation:fugazFolderFloat 4.5s ease-in-out infinite;
+  filter:drop-shadow(0 8px 6px #23183e99) drop-shadow(0 0 7px #d2faff88)
+}
+@keyframes fugazFolderFloat {
+  0%,100% {transform:translateY(-3px) scale(1.03)}
+  50% {transform:translateY(-7px) scale(1.03)}
+}
+.folder.glass:active img,.folder.glass.is-pressed img {
+  animation:none;transform:translateY(5px) scale(.93);filter:drop-shadow(0 2px 2px #24174688)
 }
 
-@keyframes fugazCrystalSweep{0%,100%{background-position:0 0,0 0,120% 0}55%{background-position:0 0,0 0,-30% 0}70%{background-position:0 0,0 0,-30% 0}}
-
-.glass::after,.folder.glass::after,.search::after{
- padding:4px;opacity:1;background:conic-gradient(from var(--ang),#fff 0%,#a6ddff 15%,#c4a7f9 28%,#ffd3ed 44%,#fff 54%,#93f7ff 70%,#a393e8 88%,#fff 100%);
- animation:spin4 12s linear infinite;
+/* Ventanas y adaptación a dispositivos. */
+@keyframes opticalOpen {
+  from {opacity:.35;transform:translateY(7px) scale(.985)}
+  to {opacity:1;transform:none}
 }
-
-.folder.glass::after{padding:5px;animation-duration:8s}
-
-.grid.stats .stat:nth-child(2)::after{background:conic-gradient(from var(--ang),var(--st-gr))}
-
-.grid.stats .stat:nth-child(3)::after{background:conic-gradient(from var(--ang),var(--st-or))}
-
-.folder:nth-child(3n+2)::after{background:conic-gradient(from var(--ang),var(--st-or))}
-
-.folder:nth-child(3n)::after{background:conic-gradient(from var(--ang),var(--st-gr))}
-
-.glass:nth-child(even)::before{animation-delay:-3.5s}
-
-nav.glass::before{animation-duration:14s}
-
-nav.glass::after{animation:spin4 18s linear infinite}
-
-button,body.dark button:not(.primary):not(.blue):not(.active){background:var(--fugaz-button);box-shadow:var(--optical-button);border-color:#ede6ffb0}
-
-nav.glass>button:not(.active),body.dark nav.glass>button:not(.active){background:var(--fugaz-button)!important;box-shadow:var(--optical-button)}
-
-.blue,nav.glass>button.active,body.dark nav.glass>button.active,.tabs .active{background:var(--fugaz-active)!important;box-shadow:var(--optical-button)}
-
-.primary,body.dark .primary{background:linear-gradient(175deg,#ffebd5,#eea573 22%,#b85c53 72%,#f4bc82);box-shadow:var(--optical-button)}
-
-button::before,nav.glass>button::before{background:linear-gradient(175deg,#ffffffa0, #ffffff35 22%,transparent 45%),linear-gradient(115deg,transparent 34%,#ffffff60 49%,transparent 64%);background-size:100% 100%,260% 100%;background-position:0 0,120% 0;animation:fugazButtonSweep 8s ease-in-out infinite}
-
-@keyframes fugazButtonSweep{0%,100%{background-position:0 0,120% 0}50%,65%{background-position:0 0,-40% 0}}
-
-button:active,nav.glass>button:active,body.dark nav.glass>button:active{transform:translateY(3px) scale(.98);box-shadow:inset 0 4px 8px #211735b0,0 1px 2px #211735}
-
-.search button,body.dark .search button:not(.primary):not(.blue):not(.active){background:#ffffff22;box-shadow:none}
-
-.folder.glass img{animation:fugazFolderFloat 4.5s ease-in-out infinite;filter:drop-shadow(0 8px 6px #23183e99) drop-shadow(0 0 7px #d2faff88)}
-
-@keyframes fugazFolderFloat{0%,100%{transform:translateY(-3px) scale(1.03)}50%{transform:translateY(-7px) scale(1.03)}}
-
-.folder.glass:active img,.folder.glass.is-pressed img{animation:none;transform:translateY(5px) scale(.93)}
-
-.folder.glass,.folder.glass:hover,.folder.glass:active,body.dark .folder.glass:active{transform:none!important}
-
-@media(max-width:799px){.glass,.folder.glass,.search,nav.glass{backdrop-filter:none;-webkit-backdrop-filter:none}.glass::before,.glass:not(.folder)::before{animation-duration:9s}.glass::after,.folder.glass::after{animation-duration:14s}.folder.glass img{animation-duration:5s}}
-
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}button:active,.folder.glass:active img{transform:none!important}}
+dialog[open] {
+  animation:opticalOpen .22s ease-out;background:linear-gradient(150deg,#75668fef,#42365dea);
+  box-shadow:var(--lq-depth);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)
+}
+dialog::backdrop {-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+@media(hover:hover) {
+  button:hover {filter:brightness(1.12)}
+  .folder:hover img {filter:drop-shadow(0 8px 5px #24174688) drop-shadow(0 0 5px #c6f9ff99)}
+}
+@media(max-width:799px) {
+  .folder.glass img {animation-duration:5s}
+}
+@media(prefers-reduced-motion:reduce) {
+  html body *,html body *::before,html body *::after {animation:none!important;transition:none!important}
+  html body .shell button:active,html body dialog button:active,html body .public button:active,.folder.glass:active img {transform:none!important}
+  html body .glass::before,html body .glass::after,html body .folder.glass::before,html body .folder.glass::after,html body .search::before,html body .search::after,html body .shell button::before,html body .shell button::after,html body dialog button::before,html body dialog button::after,html body .public button::before,html body .public button::after {animation:none!important}
+}
