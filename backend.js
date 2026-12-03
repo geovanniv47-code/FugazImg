@@ -8,7 +8,7 @@ async function refresh(){await loadFolders();await loadVisitStats();await loadAd
 async function action(fn){if(busy)return;busy=true;try{await fn()}catch(e){failure(e)}finally{busy=false;if(visitSyncPending)scheduleVisitSync()}}
 function backendInit(){State.folders=[];State.events=[];if(typeof Admin!=='undefined'){Admin.users=[];Admin.audit=[]}
 api.crearCarpeta=async name=>checked(await db.from('fugaz_folders').insert({name}).select().single());
-api.subirArchivo=async(f,file,progress)=>{if(file.size>52428800)throw Error('Máximo 50 MB por archivo');const id=crypto.randomUUID(),path=f.id+'/'+id;progress(10);checked(await bucket.upload(path,file,{upsert:false,contentType:file.type||'application/octet-stream'}));try{checked(await db.from('fugaz_files').insert({id,folder_id:f.id,name:file.name,kind:file.type.startsWith('image/')?'image':file.type.startsWith('video/')?'video':'document',size:file.size,path}))}catch(e){await bucket.remove([path]);throw e}progress(100)};
+api.subirArchivo=async(f,file,progress)=>{const mime=await validateUpload(file);const id=crypto.randomUUID(),path=f.id+'/'+id;progress(10);checked(await bucket.upload(path,file,{upsert:false,contentType:mime}));try{checked(await db.from('fugaz_files').insert({id,folder_id:f.id,name:file.name,kind:mime.startsWith('image/')?'image':mime.startsWith('video/')?'video':'document',size:file.size,path}))}catch(e){await bucket.remove([path]);throw e}progress(100)};
 api.generarEnlace=async f=>checked(await db.rpc('fugaz_share',{fid:f.id}));
 api.registrarVista=()=>{};
 api.borrarArchivo=async(f,x)=>{checked(await bucket.remove([x.path]));checked(await db.from('fugaz_files').delete().eq('id',x.id))};
@@ -205,4 +205,32 @@ async function requireLegalAcceptance(){
  btn.onclick=async()=>{if(!ack.checked)return;btn.disabled=true;ack.disabled=true;try{const result=await db.from('fugaz_legal_acceptance').insert({version});if(result.error&&!(result.error.code==='23505'&&await read()))throw Error(result.error.message);gate.close();gate.remove();resolve()}catch(e){status.textContent='No se pudo registrar la aceptación. Intenta nuevamente.';ack.disabled=false;btn.disabled=!ack.checked}};
  gate.querySelector('#legalExit').onclick=async()=>{await db.auth.signOut();location.replace('login.html')};
  });
+}
+
+/* V11.2: upload format checks */
+const allowedUploadTypes={"jpg":"image/jpeg","jpeg":"image/jpeg","png":"image/png","gif":"image/gif","webp":"image/webp","avif":"image/avif","heic":"image/heic","heif":"image/heif","mp4":"video/mp4","m4v":"video/mp4","mov":"video/quicktime","webm":"video/webm","pdf":"application/pdf","txt":"text/plain","csv":"text/csv","docx":"application/vnd.openxmlformats-officedocument.wordprocessingml.document","xlsx":"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet","pptx":"application/vnd.openxmlformats-officedocument.presentationml.presentation"};
+function uploadSignature(ext,b){
+ const at=(offset,...bytes)=>bytes.every((v,i)=>b[offset+i]===v);
+ const ascii=(offset,str)=>at(offset,...Array.from(str,c=>c.charCodeAt(0)));
+ if(at(0,77,90)||at(0,127,69,76,70))return false;
+ switch(ext){
+ case 'jpg':case 'jpeg':return at(0,255,216,255);
+ case 'png':return at(0,137,80,78,71,13,10,26,10);
+ case 'gif':return ascii(0,'GIF87a')||ascii(0,'GIF89a');
+ case 'webp':return ascii(0,'RIFF')&&ascii(8,'WEBP');
+ case 'avif':case 'heic':case 'heif':case 'mp4':case 'm4v':case 'mov':return ascii(4,'ftyp');
+ case 'webm':return at(0,26,69,223,163);
+ case 'pdf':return ascii(0,'%PDF-');
+ case 'docx':case 'xlsx':case 'pptx':return at(0,80,75,3,4);
+ case 'txt':case 'csv':return !b.includes(0)&&!/^\s*<(?:!doctype|html|script|svg)/i.test(new TextDecoder().decode(b));
+ default:return false;
+ }
+}
+async function validateUpload(file){
+ const ext=file.name.includes('.')?file.name.split('.').pop().toLowerCase():'';
+ const mime=Object.hasOwn(allowedUploadTypes,ext)?allowedUploadTypes[ext]:null;
+ if(!mime||file.size===0||file.size>52428800)throw Error('Formato no permitido o archivo vacío o superior a 50 MiB.');
+ const b=new Uint8Array(await file.slice(0,4096).arrayBuffer());
+ if(!uploadSignature(ext,b))throw Error('El contenido no coincide con un formato admitido.');
+ return mime;
 }
