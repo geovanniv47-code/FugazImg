@@ -21,7 +21,7 @@ deleteSelected=function(id){if(!State.selected.size||!confirm('¿Eliminar archiv
 upload=function(id,files){const list=Array.from(files);action(async()=>{const f=findFolder(id);if(!f)return;const box=document.querySelector('#progress');for(const file of list){const p=document.createElement('div'),bar=document.createElement('progress');p.textContent=file.name;bar.max=100;p.append(bar);box?.append(p);await api.subirArchivo(f,file,v=>bar.value=v)}await refresh();toast('Archivos subidos')})};
 if(typeof Admin!=='undefined'){adminRename=function(id,xid){const f=findFolder(id),x=xid?f?.files.find(a=>a.id===xid):f;if(!x)return;const name=prompt('Nuevo nombre',x.name)?.trim();if(!name)return;action(async()=>{checked(await db.from(xid?'fugaz_files':'fugaz_folders').update({name}).eq('id',xid||id));await refresh()})};adminUsers=realAdminUsers;adminLogs=realAdminLogs;adminBlock=realAdminBlock}
 }
-async function bootBackend(){backendInit();try{if(publicToken){const res=await fetch('https://lkachsgimvoepthfkcfq.supabase.co/functions/v1/fugaz-public',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:publicToken})});if(res.ok){const d=await res.json();mediaSession=d.session;State.folders=[{...d.folder,token:publicToken,views:0,files:d.folder.files.map(x=>({...x,urlExpires:d.urlExpires}))}]}render();startMediaRenewal();return}currentUser=checked(await db.auth.getUser()).user;if(!currentUser)return;if(!checked(await db.rpc('fugaz_account_active'))){await db.auth.signOut();location.replace('login.html');return}State.prefs.name=currentUser.user_metadata?.full_name||'Usuario';await loadPreferences();await loadFolders();await loadAdminData();restoreVisitRoute();await loadVisitStats();render();startVisitRealtime();startMediaRenewal();setInterval(()=>syncVisitRealtime(),5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncVisitRealtime()});window.addEventListener('focus',()=>syncVisitRealtime());window.addEventListener('pageshow',()=>syncVisitRealtime());window.addEventListener('online',()=>syncVisitRealtime())}catch(e){failure(e);render()}}
+async function bootBackend(){backendInit();try{if(publicToken){const res=await fetch('https://lkachsgimvoepthfkcfq.supabase.co/functions/v1/fugaz-public',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:publicToken})});if(res.ok){const d=await res.json();mediaSession=d.session;State.folders=[{...d.folder,token:publicToken,views:0,files:d.folder.files.map(x=>({...x,urlExpires:d.urlExpires}))}]}render();startMediaRenewal();return}currentUser=checked(await db.auth.getUser()).user;if(!currentUser)return;if(!checked(await db.rpc('fugaz_account_active'))){await db.auth.signOut();location.replace('login.html');return}await requireLegalAcceptance();State.prefs.name=currentUser.user_metadata?.full_name||'Usuario';await Promise.all([loadPreferences(),loadFolders(),loadAdminData()]);restoreVisitRoute();await loadVisitStats();render();startVisitRealtime();startMediaRenewal();setInterval(()=>syncVisitRealtime(),15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncVisitRealtime()});window.addEventListener('focus',()=>syncVisitRealtime());window.addEventListener('pageshow',()=>syncVisitRealtime());window.addEventListener('online',()=>syncVisitRealtime())}catch(e){failure(e);render()}}
 
 let visitStats=null;
 async function loadVisitStats(){try{visitStats=checked(await db.rpc('fugaz_visit_stats'));State.events=(visitStats.recent||[]).map(e=>({name:findFolder(e.folder)?.name||'Carpeta eliminada o vencida',time:Date.parse(e.time)}))}catch(e){visitStats=null;State.events=[];console.warn(e)}}
@@ -153,7 +153,8 @@ function startMediaRenewal(){
   const f=findFolder(el.dataset.mediaFolder),x=f?.files.find(a=>a.id===el.dataset.mediaFile);
   if(!f||!x||f.expires<=Date.now()){e.preventDefault();return}
   if(x.url&&x.urlExpires>Date.now()+10000)return;
-  e.preventDefault();try{await renewMedia(f);const fresh=findFolder(f.id)?.files.find(a=>a.id===x.id);if(!fresh?.url)throw Error('Archivo no disponible');if(el.isConnected){el.href=fresh.url;el.click()}}catch(err){failure(err)}
+  if(el.dataset.fugazRetry==='1'){e.preventDefault();toast('El enlace está por vencer.');return}
+  e.preventDefault();try{await renewMedia(f);const fresh=findFolder(f.id)?.files.find(a=>a.id===x.id);if(!fresh?.url)throw Error('Archivo no disponible');if(el.isConnected){el.href=fresh.url;el.dataset.fugazRetry='1';try{el.click()}finally{delete el.dataset.fugazRetry}}}catch(err){failure(err)}
  });
 }
 async function openFreshMedia(id,xid){
@@ -186,4 +187,22 @@ function savePreference(key,value){
   catch(e){failure(e);if(!document.activeElement?.matches('input[type=text]'))render()}
  });
  return preferenceQueue;
+}
+
+/* V11: versioned legal acknowledgement after verified authentication. */
+async function requireLegalAcceptance(){
+ const version='2026-12-02-v1';
+ const read=async()=>checked(await db.from('fugaz_legal_acceptance').select('version').eq('user_id',currentUser.id).eq('version',version).maybeSingle());
+ if(await read())return;
+ const gate=document.createElement('dialog');
+ gate.setAttribute('aria-label','Términos y privacidad');
+ gate.style.cssText='max-width:min(92vw,480px);padding:24px;border-radius:24px;color:inherit;background:#19172d;border:1px solid #aa99df';
+ gate.innerHTML='<h2>Bienvenido a FugazImg</h2><p>Para continuar, consulta los documentos de la plataforma.</p><p><a href="terminos.html" target="_blank" rel="noopener" style="color:#d9caff">Términos de uso</a> · <a href="privacidad.html" target="_blank" rel="noopener" style="color:#d9caff">Aviso de privacidad</a></p><p><label><input type="checkbox" id="legalAck"> Acepto los términos y reconozco haber leído el aviso de privacidad.</label></p><p role="status" id="legalStatus"></p><button id="legalContinue" disabled>Continuar</button> <button id="legalExit">Cerrar sesión</button>';
+ document.body.append(gate);gate.addEventListener('cancel',e=>e.preventDefault());gate.showModal();
+ await new Promise(resolve=>{
+ const ack=gate.querySelector('#legalAck'),btn=gate.querySelector('#legalContinue'),status=gate.querySelector('#legalStatus');
+ ack.onchange=()=>{btn.disabled=!ack.checked};
+ btn.onclick=async()=>{if(!ack.checked)return;btn.disabled=true;ack.disabled=true;try{const result=await db.from('fugaz_legal_acceptance').insert({version});if(result.error&&!(result.error.code==='23505'&&await read()))throw Error(result.error.message);gate.close();gate.remove();resolve()}catch(e){status.textContent='No se pudo registrar la aceptación. Intenta nuevamente.';ack.disabled=false;btn.disabled=!ack.checked}};
+ gate.querySelector('#legalExit').onclick=async()=>{await db.auth.signOut();location.replace('login.html')};
+ });
 }
