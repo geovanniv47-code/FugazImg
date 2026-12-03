@@ -1,6 +1,6 @@
-# FugazImg — By GisseleGeo
+# FugazImg
 
-**V11.4 CLEAN — Entrega escolar (candidata de revisión)**
+**Versión 11.4 — Documentación técnica**
 
 Aplicación web para crear álbumes privados temporales, subir imágenes, vídeos y documentos y compartirlos mediante un enlace. [Aplicación publicada](https://fugazimg-bygg.netlify.app).
 
@@ -31,6 +31,6 @@ Aplicación web para crear álbumes privados temporales, subir imágenes, vídeo
 
 HTML, CSS, JavaScript, Supabase (autenticación, PostgreSQL y almacenamiento), Cloudflare Turnstile y Netlify. No requiere compilación. Servir la raíz mediante HTTP o HTTPS. La autenticación requiere un origen autorizado en Supabase y los proveedores. No publicar claves privadas ni secretos. El cliente utiliza una clave pública; las políticas de acceso deben mantenerse activas.
 
-## Alcance de la limpieza
+## Mantenimiento
 
-Se separan los recursos, se eliminan reglas CSS idénticas repetidas conservando el orden de las restantes y se mantiene la lógica JavaScript original. Se conservan las reglas que se complementan o dependen de la cascada. No se modifican datos ni configuración del servidor. La validación visual y funcional en navegador es necesaria antes de publicar esta rama en producción. El respaldo V11.3.2 permanece separado.
+Los recursos se organizan por responsabilidad. Los estilos comunes se encuentran en `css/base.css`, y los específicos de cada panel en sus respectivos archivos. Los módulos JavaScript conservan su orden de ejecución. Antes de publicar cambios, comprobar la interfaz en dispositivos móviles y de escritorio, la autenticación y las operaciones de archivos. Mantener los respaldos en ramas independientes y no incluir credenciales privadas en el repositorio.
