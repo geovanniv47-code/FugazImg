@@ -21,7 +21,7 @@ deleteSelected=function(id){if(!State.selected.size||!confirm('¿Eliminar archiv
 upload=function(id,files){const list=Array.from(files);action(async()=>{const f=findFolder(id);if(!f)return;const box=document.querySelector('#progress');for(const file of list){const p=document.createElement('div'),bar=document.createElement('progress');p.textContent=file.name;bar.max=100;p.append(bar);box?.append(p);await api.subirArchivo(f,file,v=>bar.value=v)}await refresh();toast('Archivos subidos')})};
 if(typeof Admin!=='undefined'){adminRename=function(id,xid){const f=findFolder(id),x=xid?f?.files.find(a=>a.id===xid):f;if(!x)return;const name=prompt('Nuevo nombre',x.name)?.trim();if(!name)return;action(async()=>{checked(await db.from(xid?'fugaz_files':'fugaz_folders').update({name}).eq('id',xid||id));await refresh()})};adminUsers=realAdminUsers;adminLogs=realAdminLogs;adminBlock=realAdminBlock}
 }
-async function bootBackend(){backendInit();try{if(publicToken){const res=await fetch('https://lkachsgimvoepthfkcfq.supabase.co/functions/v1/fugaz-public',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:publicToken})});if(res.ok){const d=await res.json();mediaSession=d.session;State.folders=[{...d.folder,token:publicToken,views:0,files:d.folder.files.map(x=>({...x,urlExpires:d.urlExpires}))}]}render();startMediaRenewal();return}currentUser=checked(await db.auth.getUser()).user;if(!currentUser)return;if(!checked(await db.rpc('fugaz_account_active'))){await db.auth.signOut();location.replace('login.html');return}State.prefs.name=currentUser.user_metadata?.full_name||'Usuario';await loadFolders();await loadAdminData();restoreVisitRoute();await loadVisitStats();render();startVisitRealtime();startMediaRenewal();setInterval(()=>syncVisitRealtime(),5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncVisitRealtime()});window.addEventListener('focus',()=>syncVisitRealtime());window.addEventListener('pageshow',()=>syncVisitRealtime());window.addEventListener('online',()=>syncVisitRealtime())}catch(e){failure(e);render()}}
+async function bootBackend(){backendInit();try{if(publicToken){const res=await fetch('https://lkachsgimvoepthfkcfq.supabase.co/functions/v1/fugaz-public',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:publicToken})});if(res.ok){const d=await res.json();mediaSession=d.session;State.folders=[{...d.folder,token:publicToken,views:0,files:d.folder.files.map(x=>({...x,urlExpires:d.urlExpires}))}]}render();startMediaRenewal();return}currentUser=checked(await db.auth.getUser()).user;if(!currentUser)return;if(!checked(await db.rpc('fugaz_account_active'))){await db.auth.signOut();location.replace('login.html');return}State.prefs.name=currentUser.user_metadata?.full_name||'Usuario';await loadPreferences();await loadFolders();await loadAdminData();restoreVisitRoute();await loadVisitStats();render();startVisitRealtime();startMediaRenewal();setInterval(()=>syncVisitRealtime(),5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncVisitRealtime()});window.addEventListener('focus',()=>syncVisitRealtime());window.addEventListener('pageshow',()=>syncVisitRealtime());window.addEventListener('online',()=>syncVisitRealtime())}catch(e){failure(e);render()}}
 
 let visitStats=null;
 async function loadVisitStats(){try{visitStats=checked(await db.rpc('fugaz_visit_stats'));State.events=(visitStats.recent||[]).map(e=>({name:findFolder(e.folder)?.name||'Carpeta eliminada o vencida',time:Date.parse(e.time)}))}catch(e){visitStats=null;State.events=[];console.warn(e)}}
@@ -165,3 +165,25 @@ async function openFreshMedia(id,xid){
  }catch(e){failure(e)}
 }
 viewFile=openFreshMedia;
+
+/* V10.7 — account-private preferences, saved per field. */
+async function loadPreferences(){
+ if(!currentUser||publicToken)return;
+ try{
+  const row=checked(await db.from('fugaz_preferences').select('display_name,notifications,dark').eq('user_id',currentUser.id).maybeSingle());
+  if(row){State.prefs.name=row.display_name||State.prefs.name;State.prefs.notifications=row.notifications;State.prefs.dark=row.dark}
+  if(typeof Admin==='undefined')document.body.classList.toggle('dark',State.prefs.dark);
+ }catch(e){console.warn('Preferences',e);toast('No se pudieron cargar tus preferencias.')}
+}
+let preferenceQueue=Promise.resolve();
+function savePreference(key,value){
+ if(!currentUser||publicToken)return;
+ if(key==='name'){value=String(value).trim();if(!value||value.length>80){toast('Escribe un nombre de 1 a 80 caracteres.');render();return}}
+ else if(!['notifications','dark'].includes(key)||typeof value!=='boolean')return;
+ const next=value;
+ preferenceQueue=preferenceQueue.then(async()=>{
+  try{checked(await db.rpc('fugaz_save_preference',{pref:key,value:next}));State.prefs[key]=next;if(key==='dark'&&typeof Admin==='undefined')document.body.classList.toggle('dark',next);toast('Preferencia guardada')}
+  catch(e){failure(e);if(!document.activeElement?.matches('input[type=text]'))render()}
+ });
+ return preferenceQueue;
+}
