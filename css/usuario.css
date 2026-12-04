@@ -130,6 +130,24 @@ html body .folder.glass:active {box-shadow:var(--lq-depth)}
   animation:none;transform:translateY(5px) scale(.93);filter:drop-shadow(0 2px 2px #24174688)
 }
 
+/* Vista pública: cristal más sólido, bisel luminoso y fotografías sin recortes. */
+.public {
+  --lq-face:linear-gradient(150deg,#c1b6e6d9 0%,#9183b9e8 25%,#67598eeb 65%,#9caed1d9 100%);
+  --lq-depth:inset 0 2px 4px #fffffff0,inset 3px 0 6px #d8eaffb0,inset -3px -5px 8px #30234d85,0 5px 0 -1px #514268,0 13px 24px -5px #23183f99,0 0 12px #c8dfff55;
+  --lq-rim:conic-gradient(from var(--ang),#fff,#a8e9ff 18%,#cbb7ff 36%,#fff 50%,#ffc5ed 70%,#8ce9f5 86%,#fff);
+}
+body.dark .public {--lq-face:linear-gradient(150deg,#8979b0eb,#65547ff2 40%,#403557f2 75%,#738ba9e8)}
+.public .public-header {margin:10px auto 20px;padding:22px 16px}
+.public .public-header .brand {justify-content:center}
+.public .glass::before {box-shadow:inset 0 2px 3px #ffffffb0,inset 0 -3px 6px #d7e7ff55}
+.public .file img,.public .file video {border-radius:18px;box-shadow:0 6px 15px #21173c55}
+.public .file .row a {display:block;width:100%;padding:10px 8px;margin-top:8px;text-align:center;border-radius:14px;background:linear-gradient(175deg,#ded4fff0,#8e78cde8 35%,#5c4a91f0 75%,#91d7e4c9);box-shadow:inset 0 1px 2px #fff,0 3px 0 #43335e;text-decoration:none}
+.public .file .row a:active {transform:translateY(2px);box-shadow:var(--lq-press)}
+.public footer {padding:15px 20px}
+@media(max-width:480px) {
+  .public .grid.files {grid-template-columns:1fr}
+  .public .grid.files>.file {max-width:100%}
+}
 /* Ventanas y adaptación a dispositivos. */
 @keyframes opticalOpen {
   from {opacity:.35;transform:translateY(7px) scale(.985)}
