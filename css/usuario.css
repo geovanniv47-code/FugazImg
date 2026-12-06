@@ -174,3 +174,51 @@ dialog::backdrop {-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
   html body .shell button:active,html body dialog button:active,html body .public button:active,.folder.glass:active img {transform:none!important}
   html body .glass::before,html body .glass::after,html body .folder.glass::before,html body .folder.glass::after,html body .search::before,html body .search::after,html body .shell button::before,html body .shell button::after,html body dialog button::before,html body dialog button::after,html body .public button::before,html body .public button::after {animation:none!important}
 }
+
+/* ===== LIQUID GLASS 3D - capa final ===== */
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+:root{--ink:#1e1838;--muted:#4a4370}
+
+/* Borde iridiscente animado tipo vidrio líquido */
+html body .glass,html body dialog,html body .search,html body .shell button,html body .folder.glass{
+  border:1.5px solid transparent!important;
+  background:
+    linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,.14) 45%,rgba(180,200,255,.22)) padding-box,
+    conic-gradient(from var(--ang),#ffffff,#a8ecff 20%,#d9c2ff 40%,#ffffff 50%,#ffc9ec 65%,#9ff3ff 85%,#ffffff) border-box!important;
+  animation:rim 6s linear infinite;
+  backdrop-filter:blur(18px) saturate(1.5)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(1.5)!important;
+  box-shadow:inset 0 1px 1px #ffffffe6,inset 0 -8px 14px rgba(80,60,140,.28),0 10px 30px rgba(35,20,80,.35)!important;
+  transition:transform .25s cubic-bezier(.2,.7,.3,1.2),box-shadow .25s;
+}
+@keyframes rim{to{--ang:360deg}}
+
+/* Brillo especular que recorre el vidrio */
+html body .glass::after,html body .shell button::after,html body .folder.glass::after{
+  content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 48%,transparent 62%);
+  background-size:250% 100%;animation:shine 5s ease-in-out infinite;mix-blend-mode:screen;
+}
+@keyframes shine{0%{background-position:120% 0}55%,100%{background-position:-120% 0}}
+
+/* 3D: levanta e inclina al tocar/hover */
+@media(hover:hover){
+  html body .glass:hover,html body .folder.glass:hover{transform:perspective(700px) rotateX(3deg) translateY(-4px);box-shadow:inset 0 1px 1px #fff,0 22px 40px rgba(35,20,80,.45)!important}
+}
+html body .shell button:active,html body .folder.glass:active{transform:perspective(700px) rotateX(6deg) translateY(2px) scale(.97)!important}
+
+/* Letra legible: oscura sobre vidrio claro, blanca con sombra en modo oscuro */
+html body .folder.glass h3,html body .folder.glass p,html body .stat strong{color:var(--ink)}
+html body .stat small,html body .brand small{color:var(--muted)}
+body.dark{--ink:#ffffff;--muted:#e8e2ff}
+body.dark .glass,body.dark .shell button,body.dark .folder.glass{
+  background:
+    linear-gradient(160deg,rgba(45,35,90,.72),rgba(25,18,55,.55) 50%,rgba(60,45,110,.5)) padding-box,
+    conic-gradient(from var(--ang),#ffffff,#a8ecff 20%,#d9c2ff 40%,#ffffff 50%,#ffc9ec 65%,#9ff3ff 85%,#ffffff) border-box!important;
+}
+body.dark .glass h1,body.dark .glass h2,body.dark .glass h3,body.dark .folder.glass h3,body.dark .stat strong{text-shadow:0 2px 10px rgba(0,0,0,.55)}
+
+/* Respeto si el usuario pide menos movimiento */
+@media(prefers-reduced-motion:reduce){
+  html body .glass,html body .shell button,html body .folder.glass,html body .glass::after{animation:none!important}
+}
